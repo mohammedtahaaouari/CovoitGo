@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitGo - Covoiturage simple et rapide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#accueil" class="flex items-center gap-2 text-2xl font-bold text-blue-600">
+                    <span class="bg-blue-600 text-white p-1.5 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                        </svg>
+                    </span>
+                    Covoit<span class="text-emerald-500">Go</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#trajets" class="hover:text-blue-600 transition">Accueil (Trajets)</a>
+                    <a href="#publier" class="hover:text-blue-600 transition">Publier un trajet</a>
+                    <a href="#reservations" class="hover:text-blue-600 transition">Mes réservations</a>
+                </nav>
+
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#connexion" class="text-sm font-medium text-slate-700 hover:text-blue-600 px-3 py-2 rounded-lg transition">Connexion</a>
+                    <a href="#inscription" class="text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-sm transition">Inscription</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Ouvrir le menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#trajets" class="block py-2 text-slate-700 hover:text-blue-600">Accueil (Trajets)</a>
+            <a href="#publier" class="block py-2 text-slate-700 hover:text-blue-600">Publier un trajet</a>
+            <a href="#reservations" class="block py-2 text-slate-700 hover:text-blue-600">Mes réservations</a>
+            <hr class="border-slate-200 my-2">
+            <a href="#connexion" class="block py-2 text-slate-700 hover:text-blue-600">Connexion</a>
+            <a href="#inscription" class="block py-2 text-center bg-blue-600 text-white rounded-lg">Inscription</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <section id="accueil" class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-14 sm:py-20 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                    Voyagez ensemble, payez moins cher.
+                </h1>
+                <p class="text-blue-100 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+                    Trouvez un trajet de covoiturage fiable entre les villes du Maroc en quelques clics.
+                </p>
+
+                <form action="#trajets" method="GET" class="bg-white p-3 sm:p-4 rounded-2xl shadow-lg grid grid-cols-1 md:grid-cols-3 gap-3 text-slate-800">
+                    <div>
+                        <label for="depart" class="sr-only">Ville de départ</label>
+                        <input
+                            type="text"
+                            id="depart"
+                            name="depart"
+                            placeholder="Ville de départ (ex: Marrakech)"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                        >
+                    </div>
+                    <div>
+                        <label for="arrivee" class="sr-only">Ville d'arrivée</label>
+                        <input
+                            type="text"
+                            id="arrivee"
+                            name="arrivee"
+                            placeholder="Ville d'arrivée (ex: Casablanca)"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                        >
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition cursor-pointer"
+                    >
+                        Rechercher
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="trajets" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Trajets disponibles</h2>
+                    <p class="text-slate-500 text-sm mt-1">Choisissez un trajet et réservez votre place facilement.</p>
+                </div>
+                <span class="text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
+                    3 trajets trouvés
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Marrakech &rarr; Casablanca</h3>
+                            <span class="text-lg font-bold text-emerald-600 whitespace-nowrap">80 DH</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-600 mb-5">
+                            <p><span class="font-medium text-slate-800">Date :</span> 24/12/2026</p>
+                            <p><span class="font-medium text-slate-800">Heure :</span> 09:00</p>
+                            <p><span class="font-medium text-slate-800">Conducteur :</span> Youssef Benali</p>
+                            <p><span class="font-medium text-slate-800">Places restantes :</span> <span class="text-blue-600 font-semibold">3 places</span></p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="showToast('Réservation demandée pour Marrakech → Casablanca (80 DH).')"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-xl transition cursor-pointer"
+                    >
+                        Réserver
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Rabat &rarr; Tanger</h3>
+                            <span class="text-lg font-bold text-emerald-600 whitespace-nowrap">95 DH</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-600 mb-5">
+                            <p><span class="font-medium text-slate-800">Date :</span> 25/12/2026</p>
+                            <p><span class="font-medium text-slate-800">Heure :</span> 14:30</p>
+                            <p><span class="font-medium text-slate-800">Conducteur :</span> Salma El Idrissi</p>
+                            <p><span class="font-medium text-slate-800">Places restantes :</span> <span class="text-blue-600 font-semibold">2 places</span></p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="showToast('Réservation demandée pour Rabat → Tanger (95 DH).')"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-xl transition cursor-pointer"
+                    >
+                        Réserver
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Fès &rarr; Meknès</h3>
+                            <span class="text-lg font-bold text-emerald-600 whitespace-nowrap">35 DH</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-600 mb-5">
+                            <p><span class="font-medium text-slate-800">Date :</span> 26/12/2026</p>
+                            <p><span class="font-medium text-slate-800">Heure :</span> 08:15</p>
+                            <p><span class="font-medium text-slate-800">Conducteur :</span> Amine Tazi</p>
+                            <p><span class="font-medium text-slate-800">Places restantes :</span> <span class="text-blue-600 font-semibold">1 place</span></p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="showToast('Réservation demandée pour Fès → Meknès (35 DH).')"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-xl transition cursor-pointer"
+                    >
+                        Réserver
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="reservations" class="bg-white border-y border-slate-200 py-14">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900">Mes réservations / Réservations reçues</h2>
+                    <p class="text-slate-500 text-sm mt-1">Suivez l'état de vos réservations (en attente, confirmée, annulée).</p>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+                            <tr>
+                                <th class="px-5 py-3.5">Trajet</th>
+                                <th class="px-5 py-3.5">Passager / Conducteur</th>
+                                <th class="px-5 py-3.5">Date</th>
+                                <th class="px-5 py-3.5">Places</th>
+                                <th class="px-5 py-3.5">Statut</th>
+                                <th class="px-5 py-3.5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-5 py-4 font-medium text-slate-900">Marrakech &rarr; Casablanca</td>
+                                <td class="px-5 py-4 text-slate-600">Youssef Benali</td>
+                                <td class="px-5 py-4 text-slate-600">24/12/2026</td>
+                                <td class="px-5 py-4 text-slate-600">1</td>
+                                <td class="px-5 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                                        Confirmée
+                                    </span>
+                                </td>
+                                <td class="px-5 py-4 text-right space-x-2">
+                                    <button onclick="showToast('Ouverture du formulaire d\'avis...')" class="text-blue-600 hover:underline font-medium cursor-pointer">Laisser un avis</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-5 py-4 font-medium text-slate-900">Rabat &rarr; Tanger</td>
+                                <td class="px-5 py-4 text-slate-600">Karim Mansouri</td>
+                                <td class="px-5 py-4 text-slate-600">25/12/2026</td>
+                                <td class="px-5 py-4 text-slate-600">2</td>
+                                <td class="px-5 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                                        En attente
+                                    </span>
+                                </td>
+                                <td class="px-5 py-4 text-right space-x-2">
+                                    <button onclick="showToast('Réservation confirmée !')" class="text-emerald-600 hover:underline font-medium cursor-pointer">Confirmer</button>
+                                    <button onclick="showToast('Réservation annulée.')" class="text-red-600 hover:underline font-medium cursor-pointer">Annuler</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-5 py-4 font-medium text-slate-900">Fès &rarr; Meknès</td>
+                                <td class="px-5 py-4 text-slate-600">Nadia Chraibi</td>
+                                <td class="px-5 py-4 text-slate-600">26/12/2026</td>
+                                <td class="px-5 py-4 text-slate-600">1</td>
+                                <td class="px-5 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        Annulée
+                                    </span>
+                                </td>
+                                <td class="px-5 py-4 text-right text-slate-400">
+                                    Aucune action
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <div id="publier" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-1">Publier un trajet</h2>
+                    <p class="text-sm text-slate-500 mb-6">Proposez un nouveau covoiturage aux autres membres.</p>
+
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); showToast('Trajet publié (exemple statique).');" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Ville de départ</label>
+                                <input type="text" name="departure_city" required placeholder="Ex: Marrakech" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Ville d'arrivée</label>
+                                <input type="text" name="arrival_city" required placeholder="Ex: Agadir" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                                <input type="date" name="trip_date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Heure</label>
+                                <input type="time" name="trip_time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Prix (DH)</label>
+                                <input type="number" name="price" min="1" required placeholder="Ex: 70" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Nombre de places</label>
+                                <input type="number" name="seats" min="1" max="8" required placeholder="Ex: 3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer mt-2">
+                            Publier le trajet
+                        </button>
+                    </form>
+                </div>
+
+                <div id="inscription" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <h2 id="connexion" class="text-xl font-bold text-slate-900 mb-1">Créer un compte (Inscription)</h2>
+                    <p class="text-sm text-slate-500 mb-6">Rejoignez CovoitGo en tant que conducteur ou passager.</p>
+
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); showToast('Compte créé (exemple statique).');" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Nom complet</label>
+                            <input type="text" name="name" required placeholder="Ex: Sara Amrani" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                                <input type="email" name="email" required placeholder="exemple@mail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Téléphone</label>
+                                <input type="tel" name="phone" required placeholder="06 00 00 00 00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Mot de passe</label>
+                            <input type="password" name="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer mt-2">
+                            S'inscrire
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification (Remplace alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg hidden transition-opacity duration-300 z-50">
+        Message
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <p>&copy; 2026 <strong class="text-slate-700">CovoitGo</strong>. Tous droits réservés.</p>
+            <div class="flex items-center gap-6">
+                <a href="#trajets" class="hover:text-blue-600 transition">Trajets</a>
+                <a href="#publier" class="hover:text-blue-600 transition">Publier</a>
+                <a href="#reservations" class="hover:text-blue-600 transition">Réservations</a>
+            </div>
+        </div>
+    </footer>
+
+<script type="module" src="js/ui.js"></script>   
+</body>
+</html>
