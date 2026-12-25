@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -19,7 +24,7 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <a href="#accueil" class="flex items-center gap-2 text-2xl font-bold text-blue-600">
+                <a href="index.php" class="flex items-center gap-2 text-2xl font-bold text-blue-600">
                     <span class="bg-blue-600 text-white p-1.5 rounded-lg">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
@@ -29,14 +34,20 @@
                 </a>
 
                 <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-                    <a href="#trajets" class="hover:text-blue-600 transition">Accueil (Trajets)</a>
-                    <a href="#publier" class="hover:text-blue-600 transition">Publier un trajet</a>
-                    <a href="#reservations" class="hover:text-blue-600 transition">Mes réservations</a>
+                    <a href="index.php" class="hover:text-blue-600 transition">Accueil (Trajets)</a>
+                    <?php if (isset($_SESSION['user_id'])): ?>
+                        <a href="my_trips.php" class="hover:text-blue-600 transition">Mes trajets</a>
+                    <?php endif; ?>
                 </nav>
 
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="#connexion" class="text-sm font-medium text-slate-700 hover:text-blue-600 px-3 py-2 rounded-lg transition">Connexion</a>
-                    <a href="#inscription" class="text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-sm transition">Inscription</a>
+                    <?php if (isset($_SESSION['user_id'])): ?>
+                        <span class="text-sm text-slate-600">Bonjour, <strong><?= htmlspecialchars($_SESSION['user_name']) ?></strong></span>
+                        <a href="../traitements/logout.php" class="text-sm font-medium text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition">Déconnexion</a>
+                    <?php else: ?>
+                        <a href="login.php" class="text-sm font-medium text-slate-700 hover:text-blue-600 px-3 py-2 rounded-lg transition">Connexion</a>
+                        <a href="register.php" class="text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-sm transition">Inscription</a>
+                    <?php endif; ?>
                 </div>
 
                 <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Ouvrir le menu">
@@ -48,11 +59,14 @@
         </div>
 
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-medium">
-            <a href="#trajets" class="block py-2 text-slate-700 hover:text-blue-600">Accueil (Trajets)</a>
-            <a href="#publier" class="block py-2 text-slate-700 hover:text-blue-600">Publier un trajet</a>
-            <a href="#reservations" class="block py-2 text-slate-700 hover:text-blue-600">Mes réservations</a>
-            <hr class="border-slate-200 my-2">
-            <a href="#connexion" class="block py-2 text-slate-700 hover:text-blue-600">Connexion</a>
-            <a href="#inscription" class="block py-2 text-center bg-blue-600 text-white rounded-lg">Inscription</a>
+            <a href="index.php" class="block py-2 text-slate-700 hover:text-blue-600">Accueil (Trajets)</a>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <a href="my_trips.php" class="block py-2 text-slate-700 hover:text-blue-600">Mes trajets</a>
+                <a href="../traitements/logout.php" class="block py-2 text-red-600">Déconnexion</a>
+            <?php else: ?>
+                <hr class="border-slate-200 my-2">
+                <a href="login.php" class="block py-2 text-slate-700 hover:text-blue-600">Connexion</a>
+                <a href="register.php" class="block py-2 text-center bg-blue-600 text-white rounded-lg">Inscription</a>
+            <?php endif; ?>
         </div>
     </header>

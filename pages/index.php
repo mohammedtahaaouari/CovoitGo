@@ -2,11 +2,21 @@
 require_once '../config/db.php';
 require_once 'header.php';
 
+$depart  = trim($_GET['depart'] ?? '');
+$arrivee = trim($_GET['arrivee'] ?? '');
+
 $sql = "SELECT trips.*, users.name AS driver_name
         FROM trips
         INNER JOIN users ON trips.driver_id = users.id
+        WHERE trips.departure_city LIKE ? AND trips.arrival_city LIKE ?
         ORDER BY trips.trip_date ASC, trips.trip_time ASC";
-$result = $conn->query($sql);
+
+$stmt = $conn->prepare($sql);
+$likeDepart  = '%' . $depart . '%';
+$likeArrivee = '%' . $arrivee . '%';
+$stmt->bind_param('ss', $likeDepart, $likeArrivee);
+$stmt->execute();
+$result = $stmt->get_result();
 $totalTrips = $result ? $result->num_rows : 0;
 ?>
 
@@ -185,37 +195,7 @@ $totalTrips = $result ? $result->num_rows : 0;
                 </form>
             </div>
 
-            <div id="inscription" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-                <h2 id="connexion" class="text-xl font-bold text-slate-900 mb-1">Créer un compte (Inscription)</h2>
-                <p class="text-sm text-slate-500 mb-6">Rejoignez CovoitGo en tant que conducteur ou passager.</p>
-
-                <form action="#" method="POST" onsubmit="event.preventDefault(); showToast('Compte créé (exemple statique).');" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">Nom complet</label>
-                        <input type="text" name="name" required placeholder="Ex: Sara Amrani" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
-                            <input type="email" name="email" required placeholder="exemple@mail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">Téléphone</label>
-                            <input type="tel" name="phone" required placeholder="06 00 00 00 00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">Mot de passe</label>
-                        <input type="password" name="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                    </div>
-
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer mt-2">
-                        S'inscrire
-                    </button>
-                </form>
-            </div>
+            
 
         </div>
     </section>

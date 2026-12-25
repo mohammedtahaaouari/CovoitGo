@@ -1,7 +1,8 @@
 <?php
 $host = '127.0.0.1';
 $user = 'root';
-$pass = 'root_secret_123';$db   = 'covoitgo';
+$pass = 'root_secret_123';
+$db   = 'covoitgo';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
