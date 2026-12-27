@@ -30,7 +30,7 @@ if ((int)$trip['driver_id'] === (int)$passengerId) {
     exit;
 }
 
-$stmtSum = $conn->prepare("SELECT COALESCE(SUM(seats_booked), 0) AS total_booked FROM reservations WHERE trip_id = ? AND status != 'annulée'");
+$stmtSum = $conn->prepare("SELECT COALESCE(SUM(seats_booked), 0) AS total_booked FROM reservations WHERE trip_id = ? AND status != 'annule'");
 $stmtSum->bind_param('i', $tripId);
 $stmtSum->execute();
 $totalBooked = (int)$stmtSum->get_result()->fetch_assoc()['total_booked'];

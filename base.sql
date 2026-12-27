@@ -26,8 +26,8 @@ CREATE TABLE reservations (
     id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
     trip_id INT NOT NULL,
     passenger_id INT NOT NULL,
-    seats_reserved INT NOT NULL,
-    status ENUM('en_attente', 'confirmee', 'annulee') NOT NULL DEFAULT 'en_attente',
+   seats_booked INT NOT NULL,
+status ENUM('en attente', 'confirme', 'annule') NOT NULL DEFAULT 'en attente',
     FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE,
     FOREIGN KEY (passenger_id) REFERENCES users(id) ON DELETE CASCADE
 );

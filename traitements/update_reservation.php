@@ -10,7 +10,7 @@ $reservationId = (int)($_POST['reservation_id'] ?? 0);
 $status        = $_POST['status'] ?? '';
 $driverId      = $_SESSION['user_id'];
 
-$allowed = ['en attente', 'confirmée', 'annulée'];
+$allowed = ['en attente', 'confirme', 'annule'];
 if ($reservationId <= 0 || !in_array($status, $allowed)) {
     header('Location: ../pages/reservations.php?error=Statut+invalide.');
     exit;

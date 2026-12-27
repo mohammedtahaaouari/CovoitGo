@@ -107,11 +107,11 @@ $receivedReservations = $stmtReceived->get_result();
                                     <form action="../traitements/update_reservation.php" method="POST" class="flex gap-2">
                                         <input type="hidden" name="reservation_id" value="<?= (int)$row['id'] ?>">
                                         <select name="status" class="px-2 py-1 border border-slate-300 rounded-lg text-sm">
-                                            <option value="en attente" <?= $row['status'] === 'en attente' ? 'selected' : '' ?>>en attente</option>
-                                            <option value="confirmée" <?= $row['status'] === 'confirmée' ? 'selected' : '' ?>>confirmée</option>
-                                            <option value="annulée" <?= $row['status'] === 'annulée' ? 'selected' : '' ?>>annulée</option>
-                                        </select>
-                                        <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm cursor-pointer">OK</button>
+                                           <option value="en attente" <?= $row['status'] === 'en attente' ? 'selected' : '' ?>>en attente</option>
+                                            <option value="confirme" <?= $row['status'] === 'confirme' ? 'selected' : '' ?>>confirmée</option>
+                                            <option value="annule" <?= $row['status'] === 'annule' ? 'selected' : '' ?>>annulée</option>
+                        </select>
+                                            <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm cursor-pointer">OK</button>
                                     </form>
                                 </td>
                             </tr>
