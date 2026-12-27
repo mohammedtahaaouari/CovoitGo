@@ -13,7 +13,7 @@ $departure = trim($_POST['departure_city'] ?? '');
 $arrival = trim($_POST['arrival_city'] ?? '');
 $date = $_POST['trip_date'] ?? '';
 $time = $_POST['trip_time'] ?? '';
-$price = (fload) ($_POST['price'] ?? 0);
+$price = (float) ($_POST['price'] ?? 0);
 $seats = (int) ($_POST['seats'] ?? 0);
 $stmt = $conn->prepare('UPDATE trips SET departure_city = ?, arrival_city = ?,
 trip_date = ?, trip_time = ?, price = ?, seats = ? WHERE id = ? AND driver_id = ?');

@@ -5,10 +5,15 @@ require_once 'header.php';
 $depart  = trim($_GET['depart'] ?? '');
 $arrivee = trim($_GET['arrivee'] ?? '');
 
-$sql = "SELECT trips.*, users.name AS driver_name
+$sql = "SELECT trips.*, users.name AS driver_name,
+               trips.seats - COALESCE(SUM(reservations.seats_booked), 0) AS remaining_seats
         FROM trips
         INNER JOIN users ON trips.driver_id = users.id
+        LEFT JOIN reservations 
+               ON reservations.trip_id = trips.id 
+              AND reservations.status != 'annulée'
         WHERE trips.departure_city LIKE ? AND trips.arrival_city LIKE ?
+        GROUP BY trips.id
         ORDER BY trips.trip_date ASC, trips.trip_time ASC";
 
 $stmt = $conn->prepare($sql);
@@ -72,6 +77,17 @@ $totalTrips = $result ? $result->num_rows : 0;
                 <?= $totalTrips ?> trajet<?= $totalTrips > 1 ? 's' : '' ?> trouvé<?= $totalTrips > 1 ? 's' : '' ?>
             </span>
         </div>
+<?php if (!empty($_GET['error'])): ?>
+    <div class="mb-6 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+        <?= htmlspecialchars($_GET['error']) ?>
+    </div>
+<?php endif; ?>
+
+<?php if (!empty($_GET['success'])): ?>
+    <div class="mb-6 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
+        <?= htmlspecialchars($_GET['success']) ?>
+    </div>
+<?php endif; ?>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <?php if ($result && $result->num_rows > 0): ?>

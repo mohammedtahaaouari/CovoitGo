@@ -37,6 +37,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     <a href="index.php" class="hover:text-blue-600 transition">Accueil (Trajets)</a>
                     <?php if (isset($_SESSION['user_id'])): ?>
                         <a href="my_trips.php" class="hover:text-blue-600 transition">Mes trajets</a>
+                        <a href="reservations.php" class="hover:text-blue-600 transition">Réservations</a>
                     <?php endif; ?>
                 </nav>
 
@@ -62,6 +63,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <a href="index.php" class="block py-2 text-slate-700 hover:text-blue-600">Accueil (Trajets)</a>
             <?php if (isset($_SESSION['user_id'])): ?>
                 <a href="my_trips.php" class="block py-2 text-slate-700 hover:text-blue-600">Mes trajets</a>
+                <a href="reservations.php" class="block py-2 text-slate-700 hover:text-blue-600">Réservations</a>
                 <a href="../traitements/logout.php" class="block py-2 text-red-600">Déconnexion</a>
             <?php else: ?>
                 <hr class="border-slate-200 my-2">
